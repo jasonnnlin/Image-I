@@ -1,6 +1,8 @@
 dist/
 runtime/
 node_modules/
+*.exe
+*.dll
 *.log
 *.tmp
 .DS_Store
