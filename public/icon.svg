@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#201D26"/>
+      <stop offset="100%" stop-color="#17151C"/>
+    </linearGradient>
+    <linearGradient id="limeGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#F2FF58"/>
+      <stop offset="100%" stop-color="#E5FC38"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bgGrad)"/>
+  <!-- Stylized forward-leaning modular Roman numeral "I" -->
+  <g transform="translate(32 32) skewX(-8) translate(-32 -32)">
+    <path fill="url(#limeGrad)" stroke="url(#limeGrad)" stroke-width="1.5" stroke-linejoin="round" d="
+      M 22.5 14
+      H 45
+      V 22
+      H 37
+      V 39
+      H 40
+      V 42
+      H 45
+      V 47
+      H 41.5
+      V 50
+      H 19
+      V 42
+      H 27
+      V 25
+      H 24
+      V 22
+      H 19
+      V 17
+      H 22.5
+      Z
+    "/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "name": "rgba-image-viewer",
+  "version": "1.0.0",
+  "description": "Fast desktop image viewer with full RGBA channel inspection and 3D texture format support",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

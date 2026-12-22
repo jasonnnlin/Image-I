@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14171f" />
+  <title>Image I</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- Dark Titlebar with Right-aligned Mac-style Window Controls (Min / Max / Close) -->
+    <div id="macTitlebar" class="mac-titlebar">
+      <button id="appBrandBtn" class="mac-title-left" title="点击或右键打开菜单">
+        <img src="/icon.svg" width="16" height="16" alt="" />
+        <span>Image I</span>
+      </button>
+      <div class="mac-title-spacer"></div>
+      <div class="mac-lights" aria-label="窗口控制">
+        <button id="winMin" class="mac-dot min" title="最小化">
+          <svg viewBox="0 0 12 12" width="8" height="8"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <button id="winMax" class="mac-dot max" title="最大化 / 还原">
+          <svg viewBox="0 0 12 12" width="8" height="8"><path d="M3 7.5L7.5 3M5 3h2.5v2.5M9 4.5L4.5 9M7 9H4.5V6.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </button>
+        <button id="winClose" class="mac-dot close" title="关闭">
+          <svg viewBox="0 0 12 12" width="8" height="8"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Toolbar -->
+    <header class="toolbar">
+      <!-- RGBA Channel Controls -->
+      <div class="toolbar-group channel-presets" role="group" aria-label="通道预设">
+        <button class="pill active" data-preset="RGBA" title="完整 RGBA (快捷键 1)">RGBA</button>
+        <button class="pill" data-preset="RGB" title="仅 RGB 忽略 Alpha (快捷键 2)">RGB</button>
+        <button class="pill ch-r" data-preset="R" title="红通道 (快捷键 3)">R</button>
+        <button class="pill ch-g" data-preset="G" title="绿通道 (快捷键 4)">G</button>
+        <button class="pill ch-b" data-preset="B" title="蓝通道 (快捷键 5)">B</button>
+        <button class="pill ch-a" data-preset="A" title="Alpha 透明通道 (快捷键 6)">A</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Zoom & Transform -->
+      <div class="toolbar-group">
+        <button id="btnFit" class="btn btn-sm" title="适应窗口 (0)">适应</button>
+        <button id="btnActual" class="btn btn-sm" title="1:1 原始像素 (Ctrl+1)">1:1</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button id="btnRotL" class="btn btn-icon" title="逆时针旋转 90° ([)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button id="btnRotR" class="btn btn-icon" title="顺时针旋转 90° (])">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
+        <button id="btnFlipH" class="btn btn-icon" title="水平翻转 (H)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/><line x1="12" y1="20" x2="12" y2="4"/></svg>
+        </button>
+        <button id="btnFlipV" class="btn btn-icon" title="垂直翻转 (V)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3"/><path d="M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
+        </button>
+        <button id="btnTile" class="btn btn-sm" title="无缝平铺预览 1x/2x/3x (T)">1×1</button>
+      </div>
+
+      <div class="spacer"></div>
+
+      <!-- Panel & Mode Toggles -->
+      <div class="toolbar-group">
+        <button id="btnFilmstrip" class="btn btn-sm" title="显示/隐藏缩略图栏 (F)">胶片栏</button>
+        <button id="btnInspector" class="btn btn-sm" title="显示/隐藏 RGBA 详情 (Tab)">详情</button>
+        <button id="btnGallery" class="btn btn-sm" title="缩略图网格视图 / 图库模式 (L)">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>图库</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <main id="viewport" class="viewport">
+        <canvas id="glCanvas"></canvas>
+
+        <!-- Empty / Welcome State -->
+        <div id="emptyState" class="empty-state">
+          <div class="empty-card">
+            <div class="empty-logo"><img src="/icon.svg" width="52" height="52" alt="Image I" /></div>
+            <h2>拖放图片或文件夹到此处</h2>
+            <p>支持 PNG、JPG、WebP、GIF、BMP、SVG、ICO、AVIF、TGA、DDS、PSD、TIFF、HDR</p>
+            <div class="empty-actions">
+              <button id="emptyOpenFolder" class="btn btn-primary">打开文件夹</button>
+            </div>
+            <div class="shortcut-hints">
+              <span><code>1~6</code> 切换 RGBA/RGB/R/G/B/A</span>
+              <span><code>M</code> 灰度/彩色</span>
+              <span><code>←/→</code> 上下张</span>
+              <span><code>右键</code> 更多菜单</span>
+              <span><code>Delete</code> 删除</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drag Over Overlay -->
+        <div id="dropOverlay" class="drop-overlay hidden">
+          <div class="drop-box">松开以打开图片</div>
+        </div>
+
+        <!-- Prev/Next Floating Buttons -->
+        <button id="btnPrev" class="nav-arrow nav-prev hidden" title="上一张 (←)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button id="btnNext" class="nav-arrow nav-next hidden" title="下一张 (→)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <!-- Floating Channel HUD -->
+        <div id="channelHud" class="channel-hud hidden">RGBA</div>
+
+        <!-- Gallery Grid Overlay -->
+        <div id="galleryOverlay" class="gallery-overlay hidden">
+          <div class="gallery-toolbar">
+            <div id="galleryExtPills" class="gallery-ext-pills"></div>
+            <div class="gallery-right-tools">
+              <input id="gallerySearch" type="search" placeholder="搜索文件名..." class="filter-input" />
+              <select id="gallerySort" class="sort-select" title="排序方式">
+                <option value="name">按名称</option>
+                <option value="mtime">按时间</option>
+                <option value="size">按大小</option>
+              </select>
+              <label class="gallery-size-wrap" title="缩略图大小">
+                <span>缩放</span>
+                <input id="galleryThumbSize" type="range" min="110" max="380" step="10" value="190" />
+              </label>
+              <span id="galleryCount" class="gallery-count">0 项</span>
+              <button id="btnCloseGallery" class="btn btn-sm">返回看图</button>
+            </div>
+          </div>
+          <div id="galleryGrid" class="gallery-grid"></div>
+        </div>
+
+        <!-- Error Toast -->
+        <div id="toast" class="toast hidden"></div>
+
+        <!-- Viewport Right-Click Context Menu -->
+        <div id="contextMenu" class="context-menu hidden" role="menu">
+          <button id="ctxOpenFolder" class="ctx-item" role="menuitem">
+            <span>打开文件夹...</span><span class="ctx-key" data-shortcut-key="openFolder">Ctrl+Shift+O</span>
+          </button>
+          <button id="ctxCopyFile" class="ctx-item" role="menuitem">
+            <span>复制文件</span><span class="ctx-key" data-shortcut-key="copyFile">Ctrl+C</span>
+          </button>
+          <button id="ctxReveal" class="ctx-item" role="menuitem">
+            <span>在资源管理器中显示</span><span class="ctx-key"></span>
+          </button>
+        </div>
+
+        <!-- Top-Left Brand Menu (File Actions + Shortcuts + More Options) -->
+        <div id="brandMenu" class="context-menu hidden" role="menu">
+          <button id="brandOpenFolder" class="ctx-item" role="menuitem">
+            <span>打开文件夹...</span><span class="ctx-key" data-shortcut-key="openFolder">Ctrl+Shift+O</span>
+          </button>
+          <button id="brandCopyFile" class="ctx-item" role="menuitem">
+            <span>复制文件</span><span class="ctx-key" data-shortcut-key="copyFile">Ctrl+C</span>
+          </button>
+          <button id="brandReveal" class="ctx-item" role="menuitem">
+            <span>在资源管理器中显示</span><span class="ctx-key"></span>
+          </button>
+          <div class="ctx-sep"></div>
+          <button id="brandShortcuts" class="ctx-item" role="menuitem">
+            <span>快捷键设置...</span><span class="ctx-key"></span>
+          </button>
+          <div id="brandMoreWrap" class="ctx-subwrap">
+            <button id="brandMoreBtn" class="ctx-item" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              <span>更多选项</span><span class="ctx-arrow">▸</span>
+            </button>
+            <div id="brandMoreMenu" class="context-menu ctx-submenu hidden" role="menu">
+              <button id="ctxAutoStart" class="ctx-item" role="menuitem">
+                <span>开机自动启动</span><span class="ctx-key"></span>
+              </button>
+              <button id="ctxResident" class="ctx-item" role="menuitem" title="常驻后台，实现秒开预览">
+                <span>快速启动</span><span class="ctx-key"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right RGBA Inspector Panel -->
+      <aside id="inspectorPanel" class="inspector collapsed">
+        <section class="panel-sec">
+          <div class="sec-title">图像信息</div>
+          <div class="info-grid">
+            <span class="k">文件</span><span id="infoName" class="v truncate">-</span>
+            <span class="k">格式</span><span id="infoFormat" class="v">-</span>
+            <span class="k">尺寸</span><span id="infoDim" class="v">-</span>
+            <span class="k">大小</span><span id="infoSize" class="v">-</span>
+            <span class="k">Alpha</span><span id="infoAlpha" class="v">-</span>
+          </div>
+        </section>
+
+        <section class="panel-sec">
+          <div class="sec-title">
+            <span>像素吸管 (RGBA)</span>
+            <button id="btnCopyHex" class="btn-mini" title="复制当前像素 Hex (C)">复制 Hex</button>
+          </div>
+          <div class="pixel-header">
+            <div class="swatch-wrap">
+              <div id="pxSwatch" class="px-swatch"></div>
+            </div>
+            <div class="px-meta">
+              <div id="pxCoord" class="px-coord">X: -, Y: -</div>
+              <div id="pxHex" class="px-hex">#--------</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-sec">
+          <div class="sec-title">
+            <span>RGBA 直方图</span>
+            <div class="hist-toggles">
+              <button class="hist-pill active" data-h="r">R</button>
+              <button class="hist-pill active" data-h="g">G</button>
+              <button class="hist-pill active" data-h="b">B</button>
+              <button class="hist-pill active" data-h="a">A</button>
+            </div>
+          </div>
+          <canvas id="histCanvas" width="240" height="96" class="hist-canvas"></canvas>
+          <div id="histStats" class="hist-stats">Min / Max / Avg</div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Bottom Filmstrip -->
+    <section id="filmstripPanel" class="filmstrip-panel collapsed">
+      <div class="filmstrip-header">
+        <span id="folderPathLabel" class="folder-path">未打开文件夹</span>
+        <div class="filmstrip-controls">
+          <input id="filterInput" type="search" placeholder="筛选文件名..." class="filter-input" />
+          <select id="sortSelect" class="sort-select" title="排序方式">
+            <option value="name">按名称</option>
+            <option value="mtime">按时间</option>
+            <option value="size">按大小</option>
+          </select>
+        </div>
+      </div>
+      <div id="filmstripList" class="filmstrip-list"></div>
+    </section>
+
+    <!-- Status Bar -->
+    <footer class="statusbar">
+      <span id="statusIndex">0 / 0</span>
+      <span class="sep">•</span>
+      <span id="statusFile" class="truncate">就绪</span>
+      <span id="zoomLabel" class="zoom-label" title="点击切换 100% / 适应窗口">100%</span>
+    </footer>
+
+    <!-- Keyboard Shortcuts Settings Modal -->
+    <div id="shortcutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shortcutModalTitle">
+      <div class="modal-card shortcut-card">
+        <div class="modal-header">
+          <h3 id="shortcutModalTitle">快捷键设置</h3>
+          <button id="btnCloseShortcuts" class="modal-close" title="关闭 (Esc)">✕</button>
+        </div>
+        <div class="modal-sub">点击快捷键按钮后按下新组合键即可修改（按 Esc 取消录入）</div>
+        <div id="shortcutList" class="shortcut-list"></div>
+        <div class="modal-footer">
+          <button id="btnResetShortcuts" class="btn btn-sm">恢复默认</button>
+          <button id="btnDoneShortcuts" class="btn btn-primary btn-sm">完成</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
