@@ -1,10 +1,24 @@
 # Image I
 
-轻量、高速的 Windows 图片 / 游戏贴图查看器（WebGL2 + WebView2 + Node.js）。
+轻量、高速的 Windows 图片 / 游戏贴图查看器（WebGL2 + WebView2 + Node.js），专为日常看图与 3D/2D 贴图资产检查设计。
+
+## 界面预览
+
+### 看图与 RGBA 详情检查
+支持单通道隔离查看（`RGBA / RGB / R / G / B / A`）、像素吸管取色、RGBA 直方图与无缝平铺预览：
+
+![看图主界面与详情面板](docs/preview-viewer.png)
+
+### 图库网格视图
+递归扫描文件夹内全部支持格式的图片与贴图，支持按格式筛选、关键词搜索与 `Ctrl + 滚轮` 调整卡片大小：
+
+![图库缩略图网格视图](docs/preview-gallery.png)
+
+---
 
 ## 下载使用（推荐：免安装便携版）
 
-无需安装 Node.js 或配置环境，直接从右侧 **[Releases 页面](https://github.com/jasonnnlin/Image-I/releases/latest)** 下载最新便携压缩包 `Image-I-v*-win64-portable.zip`：
+无需安装 Node.js 或配置环境，直接从右侧 **[Releases 页面](https://github.com/jasonnnlin/Image-I/releases/latest)** 下载最新便携压缩包 `Image-I-v1.0.0-win64-portable.zip`：
 
 1. 解压压缩包到任意目录（建议放固定位置）。
 2. 双击 **`Image I.exe`** 即可直接打开看图。
@@ -13,13 +27,12 @@
 ---
 
 ## 主要特性
-- 支持常见图片与专业贴图格式：`PNG / JPG / WebP / GIF / BMP / SVG / ICO / AVIF / TGA / DDS / PSD / TIFF / HDR`
-- 通道查看与切换：`RGBA / RGB / R / G / B / A`，支持单通道着色、像素吸管与直方图检查
-- 无缝平铺预览（`1×1 / 2×2 / 3×3`）、旋转/翻转、平滑滚轮缩放、切图保持当前缩放
-- 窗口模式切换等比缩放（`Space` 循环 窗口 → 最大化 → 全屏）
-- 图库网格视图、递归加载文件夹、`Ctrl+C` 复制文件、`Delete` 移入回收站
-- 左上角右键菜单支持自定义快捷键、开机自启动与快速启动
-- 内置资源管理器缩略图扩展 `ImageIThumbnailer.dll`（支持 `.tga / .dds / .psd / .hdr`）
+- **广泛格式支持**：`PNG / JPG / WebP / GIF / BMP / SVG / ICO / AVIF / TGA / DDS / PSD / TIFF / HDR`
+- **贴图检查工具**：`RGBA / RGB / R / G / B / A` 通道快速切换（快捷键 `1~6`）、无缝平铺（`1×1 / 2×2 / 3×3`）、旋转/翻转、像素吸管与 RGBA 直方图
+- **丝滑浏览体验**：平滑滚轮缩放、左右切图保持当前缩放、窗口模式切换等比缩放（`Space` 循环 窗口 → 最大化 → 全屏）
+- **高效文件操作**：图库网格视图、递归加载文件夹、`Ctrl+C` 复制文件、`Delete` 移入回收站
+- **快捷菜单与自定义**：左上角右键菜单支持自定义快捷键、开机自启动与快速启动
+- **资源管理器缩略图扩展**：内置 `ImageIThumbnailer.dll`，在 Windows 文件夹中直接预览 `.tga / .dds / .psd / .hdr` 缩略图
 
 ---
 
